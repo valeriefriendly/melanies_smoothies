@@ -15,7 +15,7 @@ st.write('Your name:', name_on_order)
 
 cnx = st.connection("snowflake")
 session = cnx.session()
-my_dataframe = session.sql("SELECT FRUIT_NAME FROM smoothies.public.fruit_options")
+my_dataframe = session.sql("SELECT FRUIT_NAME, SEARCH_ON FROM smoothies.public.fruit_options")
 pd_df = my_dataframe.to_pandas()
 
 # st.dataframe(data=my_dataframe, use_container_width=True)
