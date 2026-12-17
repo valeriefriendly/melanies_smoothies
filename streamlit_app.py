@@ -1,6 +1,5 @@
 # Import python packages
 import streamlit as st
-import snowflake.snowpark._internal.utils
 from snowflake.snowpark.functions import col
 import requests
 
@@ -16,7 +15,7 @@ st.write('Your name:', name_on_order)
 
 cnx = st.connection("snowflake")
 session = cnx.session()
-my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
+my_dataframe = session.sql("SELECT FRUIT_NAME FROM smoothies.public.fruit_options")
 pd_df = my_dataframe.to_pandas()
 
 # st.dataframe(data=my_dataframe, use_container_width=True)
